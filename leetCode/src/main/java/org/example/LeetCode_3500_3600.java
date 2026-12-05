@@ -7,7 +7,7 @@ import java.util.Map;
 
 public class LeetCode_3500_3600 {
     public static void main(String[] args) {
-        System.out.println(new LeetCode_3500_3600().smallestPalindrome("daccad"));
+        System.out.println(new LeetCode_3500_3600().resultingString("zadb"));
         //System.out.println(new LeetCode_3500_3600().canPartitionGrid(new int[][]{{9753,4621,3652},{3003,4050,433}}));
 
     }
@@ -94,6 +94,20 @@ public class LeetCode_3500_3600 {
         return false;
     }
 
+    public String resultingString(String s) { //3561
+        StringBuilder sb = new StringBuilder(s);
+
+        for (int i = 1; i < sb.length(); i++) {
+            if (Math.abs(sb.charAt(i) - sb.charAt(i - 1)) == 1 || Math.abs(sb.charAt(i) - sb.charAt(i - 1)) == 25) {
+                sb.deleteCharAt(i);
+                sb.deleteCharAt(i-1);
+                i-=2;
+                if (i < 0) i = 0;
+            }
+        }
+        return sb.toString();
+    }
+
     public int countPermutations(int[] complexity) { //3577
         long result = 0;
         for (int i = 1; i < complexity.length; i++) {
@@ -101,6 +115,7 @@ public class LeetCode_3500_3600 {
                 return 0;
             }
         }
+
         result++;
         for (int i = 1; i < complexity.length; i++) {
             result = result * i % 1000000007 ;
